@@ -16,7 +16,7 @@ const PORT = process.env.PORT || 5000;
 
 const connectDB = async () => {
   try {
-    await mongoose.connect(process.env.MONGO_URI);
+    await mongoose.connect(process.env.MONGO_URI || 'mongodb://localhost:27017');
     console.log(`App is connected to the database.`);
   } catch (error) {
     console.error(`Error connecting to DB: ${error.message}`);
@@ -30,6 +30,7 @@ const startServer = async () => {
     app.listen(PORT, () => {
       console.log(`App is listening on port ${PORT}`);
     });
+    app.use('/api', router);
   } catch (error) {
     console.error(`Error starting server: ${error.message}`);
     process.exit(1);
